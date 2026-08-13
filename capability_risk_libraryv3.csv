@@ -1,0 +1,121 @@
+capability_id,capability_name,description,typical_use_cases,processed_data,inherent_risk,primary_threats,recommended_controls,applicable_frameworks,rag_chunk_text
+LLM,Large Language Model,Generates human-like text and reasoning based on prompts.,Question answering;Summarisation;Content drafting;Brainstorming;General assistance,Text;Documents;Images (multimodal);Code,High,Hallucination;Prompt Injection;Sensitive Data Disclosure;Bias;Copyright;Overreliance,Human Review;AI Usage Policy;Prompt Filtering;DLP;RBAC;Logging;AI Literacy Training,NIST AI RMF;OWASP LLM Top 10;ISO/IEC 23894;ISO/IEC 42001;IMDA Model AI Governance Framework,"Capability: Large Language Model
+Description: Generates human-like text and reasoning based on prompts.
+Typical Data: Text;Documents;Images (multimodal);Code
+Threat: Hallucination;Prompt Injection;Sensitive Data Disclosure;Bias;Copyright;Overreliance
+Recommended Controls: Human Review;AI Usage Policy;Prompt Filtering;DLP;RBAC;Logging;AI Literacy Training
+Frameworks: NIST AI RMF;OWASP LLM Top 10;ISO/IEC 23894;ISO/IEC 42001;IMDA Model AI Governance Framework"
+CODE,Code Generation,Generates or assists software code.,Software development;Code completion;Debugging,Source Code;Config Files,High,Insecure Code;Secrets Leakage;Dependency Vulnerabilities;Hallucinated APIs,Secure Code Review;SAST;Dependency Scanning;Secret Scanning;Human Approval,NIST SSDF;OWASP Top 10;OWASP LLM Top 10;ISO/IEC 27001,"Capability: Code Generation
+Description: Generates or assists software code.
+Typical Data: Source Code;Config Files
+Threat: Insecure Code;Secrets Leakage;Dependency Vulnerabilities;Hallucinated APIs
+Recommended Controls: Secure Code Review;SAST;Dependency Scanning;Secret Scanning;Human Approval
+Frameworks: NIST SSDF;OWASP Top 10;OWASP LLM Top 10;ISO/IEC 27001"
+IMAGE,Image Generation,Creates or edits images.,Marketing;Graphic Design,Images;Prompts,Medium,Copyright;Deepfakes;Bias,Content Moderation;Watermarking;Human Approval,NIST AI RMF;ISO/IEC 23894,"Capability: Image Generation
+Description: Creates or edits images.
+Typical Data: Images;Prompts
+Threat: Copyright;Deepfakes;Bias
+Recommended Controls: Content Moderation;Watermarking;Human Approval
+Frameworks: NIST AI RMF;ISO/IEC 23894"
+VIDEO,Video Generation,Creates or edits videos.,Training;Marketing,Video;Audio;Images,High,Deepfakes;Identity Misuse;Misinformation,Watermarking;Media Authentication;Human Approval,NIST AI RMF;OECD AI Principles,"Capability: Video Generation
+Description: Creates or edits videos.
+Typical Data: Video;Audio;Images
+Threat: Deepfakes;Identity Misuse;Misinformation
+Recommended Controls: Watermarking;Media Authentication;Human Approval
+Frameworks: NIST AI RMF;OECD AI Principles"
+AUDIO,Audio Generation,Generates or enhances audio.,Voiceovers;Podcasts,Audio;Speech,High,Voice Cloning;Identity Fraud,Consent Management;Voice Authentication,NIST AI RMF;ISO/IEC 23894,"Capability: Audio Generation
+Description: Generates or enhances audio.
+Typical Data: Audio;Speech
+Threat: Voice Cloning;Identity Fraud
+Recommended Controls: Consent Management;Voice Authentication
+Frameworks: NIST AI RMF;ISO/IEC 23894"
+STT,Speech-to-Text,Transcribes speech.,Meetings;Interviews,Speech;Audio,High,Privacy;Consent;Incorrect Transcription,Consent Policy;Encryption;Human Verification,ISO/IEC 27701;PDPA,"Capability: Speech-to-Text
+Description: Transcribes speech.
+Typical Data: Speech;Audio
+Threat: Privacy;Consent;Incorrect Transcription
+Recommended Controls: Consent Policy;Encryption;Human Verification
+Frameworks: ISO/IEC 27701;PDPA"
+SEARCH,AI Search & Research,Retrieves and synthesises information.,Research;Enterprise Search,Documents;Web,Medium,Misinformation;Outdated Sources,Source Verification;Citation Requirements,NIST AI RMF,"Capability: AI Search & Research
+Description: Retrieves and synthesises information.
+Typical Data: Documents;Web
+Threat: Misinformation;Outdated Sources
+Recommended Controls: Source Verification;Citation Requirements
+Frameworks: NIST AI RMF"
+AUTOMATION,Workflow Automation,Automates business processes.,Approvals;Task Automation,Business Data;APIs,High,Unauthorised Actions;Privilege Abuse,RBAC;Approval Workflow;Audit Logging,ISO/IEC 27001,"Capability: Workflow Automation
+Description: Automates business processes.
+Typical Data: Business Data;APIs
+Threat: Unauthorised Actions;Privilege Abuse
+Recommended Controls: RBAC;Approval Workflow;Audit Logging
+Frameworks: ISO/IEC 27001"
+DATA,Data Analytics & BI,Analyses data for insights.,Dashboards;Forecasting,Structured Data;CSV,High,Incorrect Insights;Data Quality;Privacy,Validation;Human Review;RBAC,NIST AI RMF;ISO/IEC 27001,"Capability: Data Analytics & BI
+Description: Analyses data for insights.
+Typical Data: Structured Data;CSV
+Threat: Incorrect Insights;Data Quality;Privacy
+Recommended Controls: Validation;Human Review;RBAC
+Frameworks: NIST AI RMF;ISO/IEC 27001"
+AGENT,Autonomous AI Agent,Executes multi-step tasks.,Task Automation;System Integration,APIs;Documents,Critical,Privilege Escalation;Prompt Injection;Data Exfiltration;Tool Abuse,Human-in-the-Loop;Least Privilege;Sandboxing;Monitoring,OWASP LLM Top 10;NIST AI RMF;MITRE ATLAS,"Capability: Autonomous AI Agent
+Description: Executes multi-step tasks.
+Typical Data: APIs;Documents
+Threat: Privilege Escalation;Prompt Injection;Data Exfiltration;Tool Abuse
+Recommended Controls: Human-in-the-Loop;Least Privilege;Sandboxing;Monitoring
+Frameworks: OWASP LLM Top 10;NIST AI RMF;MITRE ATLAS"
+CUSTOMER_SERVICE,Customer Service AI,"Provides automated responses to customer enquiries through chat, email or voice interfaces.",Customer support;Helpdesk;FAQ automation;Virtual assistants,Customer conversations;Personal information;Account details;Support tickets,High,"Incorrect advice, hallucinations, PII disclosure, poor escalation, bias",Human escalation workflow;Response approval for sensitive cases;Content moderation;RBAC;Audit logging;AI usage policy,NIST AI RMF;ISO/IEC 42001;ISO/IEC 23894,"Capability: Customer Service AI
+Description: Provides automated responses to customer enquiries through chat, email or voice interfaces.
+Typical Data: Customer conversations;Personal information;Account details;Support tickets
+Threat: Incorrect advice, hallucinations, PII disclosure, poor escalation, bias
+Recommended Controls: Human escalation workflow;Response approval for sensitive cases;Content moderation;RBAC;Audit logging;AI usage policy
+Frameworks: NIST AI RMF;ISO/IEC 42001;ISO/IEC 23894"
+DATA_ANALYTICS,Data Analytics & Business Intelligence,Uses AI to analyse structured or unstructured data and generate insights.,Dashboards;Forecasting;Reporting;Trend analysis,Structured data;CSV;Databases;Spreadsheets,High,"Incorrect insights, poor data quality, privacy breaches, biased analysis",Human validation;Data quality checks;RBAC;Audit logs;Data governance,NIST AI RMF;ISO/IEC 23894;ISO/IEC 27001,"Capability: Data Analytics & Business Intelligence
+Description: Uses AI to analyse structured or unstructured data and generate insights.
+Typical Data: Structured data;CSV;Databases;Spreadsheets
+Threat: Incorrect insights, poor data quality, privacy breaches, biased analysis
+Recommended Controls: Human validation;Data quality checks;RBAC;Audit logs;Data governance
+Frameworks: NIST AI RMF;ISO/IEC 23894;ISO/IEC 27001"
+DESIGN,AI Design Assistant,"Creates graphics, layouts and creative assets.",Graphic design;Brand assets;Marketing content,Images;Brand assets;Text prompts,Medium,"Copyright infringement, brand misuse, offensive content, IP leakage",Brand approval;Human review;Copyright review;Content moderation,NIST AI RMF;ISO/IEC 23894,"Capability: AI Design Assistant
+Description: Creates graphics, layouts and creative assets.
+Typical Data: Images;Brand assets;Text prompts
+Threat: Copyright infringement, brand misuse, offensive content, IP leakage
+Recommended Controls: Brand approval;Human review;Copyright review;Content moderation
+Frameworks: NIST AI RMF;ISO/IEC 23894"
+DOCUMENT,Document Understanding & OCR,"Extracts information from documents including PDFs, forms and scanned images.",OCR;Document extraction;Forms processing,PDF;Scanned images;Documents,High,"Sensitive document exposure, OCR errors, PII disclosure, incorrect extraction",Encryption;Access control;Human verification;Secure deletion,ISO/IEC 27701;NIST AI RMF,"Capability: Document Understanding & OCR
+Description: Extracts information from documents including PDFs, forms and scanned images.
+Typical Data: PDF;Scanned images;Documents
+Threat: Sensitive document exposure, OCR errors, PII disclosure, incorrect extraction
+Recommended Controls: Encryption;Access control;Human verification;Secure deletion
+Frameworks: ISO/IEC 27701;NIST AI RMF"
+FINANCE,Financial AI,"Supports financial analysis, forecasting and investment decisions.",Financial analysis;Forecasting;Fraud detection,Financial records;Transactions,High,"Incorrect financial advice, regulatory compliance, fraud, explainability",Human approval;Independent validation;Regulatory review;Audit logging,NIST AI RMF;ISO/IEC 42001,"Capability: Financial AI
+Description: Supports financial analysis, forecasting and investment decisions.
+Typical Data: Financial records;Transactions
+Threat: Incorrect financial advice, regulatory compliance, fraud, explainability
+Recommended Controls: Human approval;Independent validation;Regulatory review;Audit logging
+Frameworks: NIST AI RMF;ISO/IEC 42001"
+HEALTHCARE,Healthcare AI,"Supports healthcare professionals in diagnosis, documentation or patient care.",Clinical decision support;Medical documentation,Patient records;Medical images,Critical,"Patient safety, incorrect diagnosis, bias, privacy, regulatory compliance",Human clinician oversight;Clinical validation;Regulatory approval;Audit logging,NIST AI RMF;ISO/IEC 42001,"Capability: Healthcare AI
+Description: Supports healthcare professionals in diagnosis, documentation or patient care.
+Typical Data: Patient records;Medical images
+Threat: Patient safety, incorrect diagnosis, bias, privacy, regulatory compliance
+Recommended Controls: Human clinician oversight;Clinical validation;Regulatory approval;Audit logging
+Frameworks: NIST AI RMF;ISO/IEC 42001"
+PRODUCTIVITY,Productivity Assistant,"Assists with meetings, emails, scheduling, note-taking and task management.",Email drafting;Scheduling;Meeting notes,Emails;Calendars;Documents,Medium,"Confidential data exposure, overreliance, scheduling errors, privacy",Human review;Access controls;AI policy;Logging,NIST AI RMF,"Capability: Productivity Assistant
+Description: Assists with meetings, emails, scheduling, note-taking and task management.
+Typical Data: Emails;Calendars;Documents
+Threat: Confidential data exposure, overreliance, scheduling errors, privacy
+Recommended Controls: Human review;Access controls;AI policy;Logging
+Frameworks: NIST AI RMF"
+RAG,Retrieval-Augmented Generation,Combines a language model with enterprise knowledge retrieval.,Enterprise knowledge search;Internal chatbot,Documents;Knowledge bases,High,"Retrieval poisoning, stale knowledge, confidential document leakage, citation errors",Document governance;Access control;Citation validation;Knowledge refresh;Human review,OWASP LLM Top 10;NIST AI RMF,"Capability: Retrieval-Augmented Generation
+Description: Combines a language model with enterprise knowledge retrieval.
+Typical Data: Documents;Knowledge bases
+Threat: Retrieval poisoning, stale knowledge, confidential document leakage, citation errors
+Recommended Controls: Document governance;Access control;Citation validation;Knowledge refresh;Human review
+Frameworks: OWASP LLM Top 10;NIST AI RMF"
+RECOMMENDATION,Recommendation & Personalisation,Generates recommendations based on user behaviour or preferences.,Product recommendations;Personalisation,User profiles;Behavioural data,Medium,"Bias, unfair recommendations, filter bubbles, privacy",Fairness testing;Explainability;Human review;User transparency,NIST AI RMF,"Capability: Recommendation & Personalisation
+Description: Generates recommendations based on user behaviour or preferences.
+Typical Data: User profiles;Behavioural data
+Threat: Bias, unfair recommendations, filter bubbles, privacy
+Recommended Controls: Fairness testing;Explainability;Human review;User transparency
+Frameworks: NIST AI RMF"
+SPECIALIZED,Domain-Specific AI,"AI designed for specialist domains such as Legal, HR, Real Estate or Engineering.",Legal;HR;Real Estate;Engineering,Domain-specific documents,High,"Domain-specific compliance, incorrect professional advice, explainability",Subject matter expert review;Human approval;Regulatory compliance checks;Audit trails,ISO/IEC 42001;NIST AI RMF,"Capability: Domain-Specific AI
+Description: AI designed for specialist domains such as Legal, HR, Real Estate or Engineering.
+Typical Data: Domain-specific documents
+Threat: Domain-specific compliance, incorrect professional advice, explainability
+Recommended Controls: Subject matter expert review;Human approval;Regulatory compliance checks;Audit trails
+Frameworks: ISO/IEC 42001;NIST AI RMF"

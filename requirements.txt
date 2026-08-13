@@ -1,0 +1,24 @@
+streamlit>=1.57.0 #Web framework used to build and render the interactive chat user interface.
+openai #SDK used for standardized API client structures and legacy OpenAI format calls.
+groq #Official Python client library for accessing Groq's high-speed LLM inference engine.
+google_genai #Google's official native Python SDK for accessing the Gemini model family and Google Generative AI services (e.g., embeddings, text generation, multimodal capabilities).
+langchain>=0.3.0 #Core orchestration framework providing chains, prompt templates, and core abstractions for LLM apps.
+langchain-openai>=0.1.0   # Or langchain-anthropic / langchain-huggingface
+langchain-google-genai #Official LangChain integration package for Google Gemini models and Google Generative AI embeddings.
+langchain-community >=0.2.0 #Community-maintained package containing third-party integrations, such as vector store connectors like Chroma.
+langchain-experimental #Package for experimental features and cutting-edge integrations in LangChain.
+langchain-text-splitters #Dedicated module containing utilities (like RecursiveCharacterTextSplitter) to chunk document text into retrieval-friendly sizes.
+langchain-classic #A legacy meta-package/alias or backwards-compatibility layer that imports or bundles older, monolithic LangChain modules before everything was split into modular packages like langchain-core and langchain-community.
+langchain-chroma #The official, standalone LangChain integration library specifically designed to connect LangChain workflows to the Chroma vector database.
+faiss-cpu>=1.8.0 #Facebook AI Similarity Search (CPU-only version), a lightweight, highly efficient library designed for fast similarity searches and clustering of dense vector embeddings locally without requiring a GPU.
+pypdf>=4.0.0 #PDF processing library required by LangChain's PyPDFLoader to parse and extract raw text from PDF files.
+numpy>=1.26.0 #The fundamental Python library for high-performance scientific computing, multidimensional array operations, and vector mathematical calculations.
+pandas>=2.0.0 #A powerful data analysis and manipulation library that uses DataFrame structures to clean, structure, and query tabular data (CSVs, Excel files, SQL tables)
+pydantic #A data validation and parsing library that enforces strict type hints in Python; heavily used by modern AI frameworks (including LangChain and OpenAI) to define structured output schemas and API parameters.
+chromadb #Local vector database used to store text embeddings and perform fast similarity searches.
+python-dotenv>=1.0.0 #Environment management library used to load your API keys from a .env file into os.environ
+tiktoken #OpenAI's fast, open-source BPE (Byte Pair Encoding) tokenizer used to calculate and count tokens in text strings before passing them to LLM context windows.
+sentence-transformers
+torch
+langchain-huggingface
+torchvision
