@@ -262,6 +262,8 @@ def build_vectorstore(_chunks):
         except Exception:
             pass
 
+    os.makedirs(CHROMA_DIR, exist_ok=True)
+
     return Chroma.from_documents(
         documents=_chunks,
         embedding=embedding,
@@ -271,13 +273,30 @@ def build_vectorstore(_chunks):
 
 @st.cache_resource
 def load_vectorstore():
-    if not Path(CHROMA_DIR).exists():
-        return None
-    return Chroma(
-        persist_directory=CHROMA_DIR,
-        embedding_function=get_embedding_function(),
-        collection_name=COLLECTION_NAME
-    )
+    embedding = get_embedding_function()
+    tools_path = Path("ai_tools_with_capabilities.csv")
+
+    # 1. Load from disk if directory exists and isn't empty
+    if Path(CHROMA_DIR).exists() and os.listdir(CHROMA_DIR):
+        try:
+            return Chroma(
+                persist_directory=CHROMA_DIR,
+                embedding_function=embedding,
+                collection_name=COLLECTION_NAME
+            )
+        except Exception:
+            pass
+
+    # 2. Automatically build vector store if missing but CSV exists
+    if tools_path.exists():
+        try:
+            chunks = load_and_split(tools_path)
+            return build_vectorstore(chunks)
+        except Exception as e:
+            st.error(f"Failed to auto-build vector database: {e}")
+            return None
+
+    return None
 
 def retrieve_documents(vectorstore, query, k=4):
     retriever = vectorstore.as_retriever(search_kwargs={"k": k})
@@ -359,13 +378,6 @@ def render_main_page():
     st.title("🛡️ AI-Aware SG: Discover, Assess & Adopt AI with Confidence")
     st.subheader("Helping Singapore SMEs discover AI tools and understand their potential risks and governance considerations.")
 
-    # --------------------------------------------------------------------------
-    # CHAT DOCKING / LAYOUT
-    # --------------------------------------------------------------------------
-    # Keep the active UC1/UC2 chat input permanently visible near the bottom of
-    # the viewport. The download/clear controls sit immediately underneath it.
-    # This is presentation-only CSS; chat history continues to use the existing
-    # st.session_state.messages_uc1 / messages_uc2 objects and is not changed.
     st.markdown(
         """
         <style>
@@ -443,8 +455,6 @@ def render_main_page():
             with st.chat_message("user"):
                 st.markdown(prompt_uc1)
 
-            # First-line prompt-injection screening.
-            # Blocked input is deliberately NOT stored in conversation history.
             if detect_prompt_injection(prompt_uc1):
                 blocked_response = injection_block_message()
                 with st.chat_message("assistant"):
@@ -471,10 +481,6 @@ def render_main_page():
 
                     api_messages_uc1 = [{"role": "system", "content": system_prompt}] + st.session_state.messages_uc1
 
-                    # Use a non-streaming completion for UC1.
-                    # This avoids intermittent empty first responses observed with
-                    # the streaming response path and gives us a reliable string
-                    # to store in chat history.
                     response = client.chat.completions.create(
                         model=MODEL_NAME,
                         messages=api_messages_uc1,
@@ -490,9 +496,6 @@ def render_main_page():
                     if full_response.strip():
                         st.markdown(full_response)
                     else:
-                        # Do not store an empty assistant message. This prevents
-                        # a failed/empty generation from contaminating the next
-                        # conversational turn.
                         full_response = (
                             "I couldn't generate a response for that request. "
                             "Please try again."
@@ -504,7 +507,6 @@ def render_main_page():
                     full_response = "Sorry, I encountered an error processing your request."
                     st.error(full_response)
 
-            # Only store a genuine assistant response in the conversation.
             if full_response.strip():
                 st.session_state.messages_uc1.append(
                     {"role": "assistant", "content": full_response}

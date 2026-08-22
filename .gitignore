@@ -2,4 +2,3 @@ Secrets.txt
 .streamlit/secrets.toml
 .venv/
 __pycache__/
-chroma_db/
